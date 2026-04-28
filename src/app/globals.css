@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN TOKENS — GastroSuite Light Premium
+   ============================================ */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --muted: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-dim: rgba(99, 102, 241, 0.08);
+  --success: #10b981;
+  --success-dim: rgba(16, 185, 129, 0.1);
+  --warning: #f59e0b;
+  --warning-dim: rgba(245, 158, 11, 0.1);
+  --danger: #ef4444;
+  --danger-dim: rgba(239, 68, 68, 0.1);
+  --info: #0ea5e9;
+  --info-dim: rgba(14, 165, 233, 0.1);
+
+  /* Roles */
+  --admin: #8b5cf6;
+  --waiter: #f97316;
+  --cashier: #10b981;
+  --kitchen: #ef4444;
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ============================================
+   COMPONENT CLASSES
+   ============================================ */
+
+/* Cards */
+.gs-card {
+  @apply bg-white border border-slate-200/60 rounded-2xl p-6 transition-all duration-300;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+.gs-card:hover {
+  @apply border-indigo-500/20;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+}
+.gs-card-glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 1rem;
+}
+
+/* Buttons */
+.gs-btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 select-none cursor-pointer;
+}
+.gs-btn:disabled {
+  @apply bg-slate-100 text-slate-400 cursor-not-allowed border-slate-200 opacity-70 shadow-none;
+}
+.gs-btn-primary {
+  @apply gs-btn bg-indigo-600 hover:bg-indigo-700 text-white;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+.gs-btn-primary:active {
+  @apply transform scale-95;
+}
+.gs-btn-secondary {
+  @apply gs-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/50;
+}
+.gs-btn-success {
+  @apply gs-btn bg-emerald-600 hover:bg-emerald-700 text-white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+.gs-btn-danger {
+  @apply gs-btn bg-rose-600 hover:bg-rose-700 text-white;
+}
+.gs-btn-ghost {
+  @apply gs-btn bg-transparent hover:bg-slate-100 text-slate-600;
+}
+
+/* Form inputs */
+.gs-input {
+  @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900
+    placeholder-slate-400 text-sm transition-all duration-300
+    focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500;
+}
+
+/* Badges de estado */
+.gs-badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide;
+}
+.gs-badge-pending {
+  @apply gs-badge bg-amber-50 text-amber-600 border border-amber-200/50;
+}
+.gs-badge-in-progress {
+  @apply gs-badge bg-sky-50 text-sky-600 border border-sky-200/50;
+}
+.gs-badge-ready {
+  @apply gs-badge bg-emerald-50 text-emerald-600 border border-emerald-200/50;
+}
+.gs-badge-delivered {
+  @apply gs-badge bg-indigo-50 text-indigo-600 border border-indigo-200/50;
+}
+.gs-badge-paid {
+  @apply gs-badge bg-teal-50 text-teal-600 border border-teal-200/50;
+}
+.gs-badge-cancelled {
+  @apply gs-badge bg-rose-50 text-rose-600 border border-rose-200/50;
+}
+
+/* Role badges */
+.gs-role-admin {
+  @apply gs-badge bg-violet-50 text-violet-600 border border-violet-200/50;
+}
+.gs-role-waiter {
+  @apply gs-badge bg-orange-50 text-orange-600 border border-orange-200/50;
+}
+.gs-role-cashier {
+  @apply gs-badge bg-emerald-50 text-emerald-600 border border-emerald-200/50;
+}
+.gs-role-kitchen {
+  @apply gs-badge bg-rose-50 text-rose-600 border border-rose-200/50;
+}
+
+/* Tables */
+.gs-table {
+  @apply w-full text-sm text-left;
+}
+.gs-table th {
+  @apply px-4 py-4 text-xs font-bold uppercase tracking-widest text-slate-500 border-b border-slate-100;
+}
+.gs-table td {
+  @apply px-4 py-5 border-b border-slate-50 text-slate-600 font-medium;
+}
+.gs-table tr:hover td {
+  @apply bg-slate-50/50;
+}
+
+/* Sidebar */
+.gs-sidebar-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500
+    transition-all duration-300 hover:bg-indigo-50 hover:text-indigo-600;
+}
+.gs-sidebar-link.active {
+  @apply bg-indigo-600 text-white shadow-lg shadow-indigo-200;
+}
+.gs-sidebar-link.active span {
+  @apply text-white;
+}
+
+/* Stat cards */
+.gs-stat-card {
+  @apply gs-card relative overflow-hidden;
+}
+
+/* Animations */
+.gs-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+.gs-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Dividers */
+.gs-divider {
+  @apply border-t border-slate-100 my-6;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .gs-sidebar, 
+  .gs-topbar, 
+  .print\:hidden,
+  button,
+  nav {
+    display: none !important;
+  }
+
+  main, .flex-1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .gs-card {
+    border: 1px solid #eee !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .gs-fade-in, .gs-slide-up {
+    animation: none !important;
+  }
+}
+
